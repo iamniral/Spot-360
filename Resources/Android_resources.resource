@@ -66,6 +66,7 @@ Add new contact
     Input Text    ${Contact_Phone_number_TextField}  ${Phone_Number}
 
 Save Contact
+    Wait Until Page Contains Element       ${Save_Contact_button} 
     Click Element    ${Save_Contact_button}
 
 Contact search
@@ -81,21 +82,65 @@ Contact Edit
     Click Element    ${contact_search_result} 
     Wait Until Element Is Visible    ${Contact_Edit}
     Click Element    ${Contact_Edit}
-    #Clear Text    ${Contact_First_name_TextField}
-    #Click Element    ${Edit_First_Name_Clear}
+
+Contact_Edit_First_Name
     Input Text    ${Contact_First_name_TextField}    ${Edit_First_Name}
-    #Clear Text    ${Contact_Last_name_TextField}
-    #Click Element    ${Contact_Last_name_TextField}
+
+Contact_Edit_Last_Name
     Input Text    ${Contact_Last_name_TextField}     ${Edit_Last_Name}
-    #Clear Text    ${Contact_Phone_number_TextField}
-    #Click Element    ${Contact_Phone_number_TextField}
+
+Contact_Edit_Country_Code
+    # Wait Until Element Is Visible    ${Country_Code_Dropdown}    timeout=5s
+    # Click Element                    ${Country_Code_Dropdown} 
+    # sleep   5s
+    # Wait Until Element Is Visible    ${Target_Option}      timeout=10s
+    # Click Element                    ${Target_Option}
+    # Click Element    android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("India"))
+    #   Step 1: Open the selector view
+    Wait Until Element Is Visible    xpath=//android.widget.TextView[@text="Country Code*"]    timeout=10s
+    Click Element                    xpath=//android.widget.TextView[@text="Country Code*"]
+    Click Element    android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("India"))
+    Sleep    2s
+
+    # Step 2: Clean JavaScript Swipe Execution (No red lines)
+    # Execute Script    mobile: swipeGesture    direction=down    percent=0.7    speed=1500
+    # Sleep    1s
+
+    # Step 3: Select India
+    # Wait Until Element Is Visible    xpath=//*[contains(@text, "India")]    timeout=5s
+    # Click Element                    xpath=//*[contains(@text, "India")]
+
     
-    Wait Until Element Is Visible    ${Country_Code_Dropdown}    timeout=5s
-    Click Element                    ${Country_Code_Dropdown} 
-    sleep   5s
-    Wait Until Element Is Visible    ${Target_Option}      timeout=10s
-    Click Element                    ${Target_Option}
-    #Click Element    android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text("India"))
+Contact_Edit_Phone_Number
     Input Text    ${Contact_Phone_number_TextField}  ${Edit_Phone_Number}   
-    Click Element     ${Edit_Done}
-    
+    #Click Element     ${Edit_Done}
+
+Contact_Create_&_Edit
+    login Spot App
+    Navigate contact screen
+    Add contact
+    Add new contact
+    Save Contact
+    Contact search
+    Contact Verification
+
+Import_contact
+    Wait Until Element Is Visible        ${Import_Contact}
+    Click Element        ${Import_Contact}        
+
+Import_contact_pop_up
+    Wait Until Element Is Visible        ${Import_contact_pop_up}
+    Click Element        ${Import_contact_pop_up}
+
+Select_Import_Contact
+    Wait Until Element Is Visible        ${Import_selecte_contat}
+    Click Element        ${Import_selecte_contat}
+
+Import_contact_button
+    Wait Until Element Is Visible         ${Import_button}
+    Click Element        ${Import_Contact}
+
+Import_Contact_Search
+    Wait Until Page Contains Element    ${contact_search_bar}    timeout=10s
+    Click Element    ${contact_search_bar}
+    Input Text       ${contact_search_bar}    ${Import_contac_firstname} ${Import_contact_lastname}

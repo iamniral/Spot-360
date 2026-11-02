@@ -22,3 +22,5 @@ ${PrimaryContactName}                Jil Shah
 ${PrimaryContactPhone}               9898563214
 ${SecondaryContactName}              DJ Shah
 ${SecondaryContactPhone}             8956521456
+${Import_contac_firstname}           AAarav
+${Import_contact_lastname}           LastnameNew

@@ -2,6 +2,7 @@
 Library        AppiumLibrary
 Resource       ../Locators/Android_Locators.resource
 Resource       ../Resources/Android_resources.resource
+Resource       ../Resources/Firmware_keywords.resource
 Resource       ../Locators/Labels.resource
 Library        DateTime
 
@@ -16,5 +17,6 @@ Verify that the user is able to open to add and Serach Contact.
     Save Contact
     Contact search
     Contact Verification
-    Contact Edit
-    Log To Console    message=contact added sucesfully
+    Read AT command
+    #Contact Edit
+    #Log To Console    message=contact added sucesfully

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.3 on win32)" generated="2026-11-02T16:06:21.792674" rpa="false" schemaversion="5">
+<suite id="s1" name="Spot-360" source="d:\Automation\Spot-360">
+<suite id="s1-s1" name="TestCases" source="d:\Automation\Spot-360\TestCases">
+<suite id="s1-s1-s1" name="Add new contact copy" source="d:\Automation\Spot-360\TestCases\Add_new_contact copy.robot">
+<test id="s1-s1-s1-t1" name="Verify that the user is able to open to add and Serach Contact." line="12">
+<kw name="Read AT command" owner="Firmware_keywords">
+<kw name="Send AT Command" owner="Firmware_keywords">
+<kw name="Write Data" owner="SerialLibrary">
+<msg time="2026-11-02T16:06:22.541671" level="FAIL">No such port.</msg>
+<arg>${command}${TERMINATOR}</arg>
+<arg>encoding=utf-8</arg>
+<doc>Writes data into the port.</doc>
+<status status="FAIL" start="2026-11-02T16:06:22.541081" elapsed="0.016957">No such port.</status>
+</kw>
+<kw name="Read Until" owner="SerialLibrary">
+<var>${hex_response}</var>
+<arg>${TERMINATOR}</arg>
+<doc>Read until a termination sequence is found, size exceeded or timeout.</doc>
+<status status="NOT RUN" start="2026-11-02T16:06:22.558345" elapsed="0.000191"/>
+</kw>
+<kw name="Remove String" owner="String">
+<var>${clean_hex}</var>
+<arg>${hex_response}</arg>
+<arg>${SPACE}</arg>
+<doc>Removes all ``removables`` from the given ``string``.</doc>
+<status status="NOT RUN" start="2026-11-02T16:06:22.558732" elapsed="0.000150"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<var>${bytes}</var>
+<arg>bytes.fromhex('${clean_hex}')</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-11-02T16:06:22.559059" elapsed="0.000141"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<var>${response}</var>
+<arg>$bytes.decode('utf-8')</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-11-02T16:06:22.559365" elapsed="0.000146"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Decoded Response: ${response}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-11-02T16:06:22.559679" elapsed="0.000138"/>
+</kw>
+<return>
+<value>${response}</value>
+<status status="NOT RUN" start="2026-11-02T16:06:22.559930" elapsed="0.000117"/>
+</return>
+<var>${response}</var>
+<arg>AT+SOS?</arg>
+<status status="FAIL" start="2026-11-02T16:06:22.540063" elapsed="0.020222">No such port.</status>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${response}</arg>
+<arg>${Phone_Number}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-11-02T16:06:22.560536" elapsed="0.000222"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${response}</arg>
+<arg>${First_Name}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-11-02T16:06:22.561097" elapsed="0.000380"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${response}</arg>
+<arg>${Last_Name}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-11-02T16:06:22.561893" elapsed="0.000280"/>
+</kw>
+<doc>Checks if the device responds to a basic AT ping.</doc>
+<status status="FAIL" start="2026-11-02T16:06:22.539323" elapsed="0.023084">No such port.</status>
+</kw>
+<status status="FAIL" start="2026-11-02T16:06:22.533649" elapsed="0.029257">No such port.</status>
+</test>
+<status status="FAIL" start="2026-11-02T16:06:21.886295" elapsed="0.682771"/>
+</suite>
+<status status="FAIL" start="2026-11-02T16:06:21.871046" elapsed="0.702840"/>
+</suite>
+<status status="FAIL" start="2026-11-02T16:06:21.801204" elapsed="0.778818"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Spot-360" id="s1" pass="0" fail="1" skip="0">Spot-360</stat>
+<stat name="TestCases" id="s1-s1" pass="0" fail="1" skip="0">Spot-360.TestCases</stat>
+<stat name="Add new contact copy" id="s1-s1-s1" pass="0" fail="1" skip="0">Spot-360.TestCases.Add new contact copy</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

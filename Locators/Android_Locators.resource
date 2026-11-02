@@ -1,11 +1,11 @@
 *** Variables ***
 
 #Mobile_App_Login
-${Mobile_app_username}                    bhargav.vadaliya
-${Mobile_app_password}                    Spot1234
+${Mobile_app_username}                    bhargav.vadaliya        #amrutiya1    
+${Mobile_app_password}                    Spot1234      #Test@123     
 ${Mobile_app_lunch}
 ${App_Get_Started}                        //android.widget.TextView[@text="Get Started"]
-${Tap_10_time_top_Right_up_corner}        //s2.b2/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]
+${Tap_10_time_top_Right_up_corner}        //u2.x1/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]
 ${API_enviroment_change}                  //android.widget.ScrollView/android.view.View[4]/android.view.View[1]
 ${Test_prod_app_select}                   //android.widget.TextView[@text="Test"]
 ${App_Forgot_Username}                    //android.widget.TextView[@resource-id="android:id/`button_forgot_username`"]
@@ -44,3 +44,11 @@ ${Target_Option}                           xpath=(//android.widget.TextView[cont
 #${Edit_Country_Code}                       1
 ${Edit_Phone_Number}                       98765436210
 ${Edit_Done}                               //android.widget.Button
+
+#Import contact
+${Import_Contact}                          //android.view.View[@resource-id="android:id/`button_import`"]
+${Import_contact_pop_up}                   //android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]
+${Import_selecte_contat}                   //android.view.View[android.widget.TextView[@text="AAarav LastnameNew"]]//android.widget.TextView[contains(@text, "Other:")]
+${Import_button}                           //android.view.View[@resource-id="android:id/`button_import`"]/android.widget.Button
+
+
