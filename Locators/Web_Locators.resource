@@ -44,3 +44,4 @@ ${LocSecondaryContactCountryOption}  (//h3[contains(normalize-space(),'Secondary
 ${LocSecondaryContactPhone}          (//h3[contains(normalize-space(),'Secondary Emergency Contact')]/following::input[@data-test="contactNumber"])[1]
 ${EmergencyContactsNextButton}       //div[contains(@class,'button-section')]//button[contains(@class,'primary') and normalize-space()='Next']
 ${ReviewPaymentHeader}               //div[contains(@class,'add-device-header')]//h2[normalize-space()='Review Payment']
+${OxRMemberHeaderError}              //div[contains(@class,'add-member-heading') and contains(@class,'member-header-error-border')]

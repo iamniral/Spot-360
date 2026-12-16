@@ -45,22 +45,84 @@ Verify that user is able to redirects to the plan page and select the plan
     Web.Wait Until Element Is Visible   ${SelectedPlanCard}     ${StandardTimeout}
     Web.Wait Until Element Is Visible   ${ClickNextButton1}     ${StandardTimeout}
     Web.Scroll Element Into View        ${ClickNextButton1}
-    Wait Until Keyword Succeeds    5x    1s    Web.Click Element    ${ClickNextButton1}
+    Wait Until Keyword Succeeds    5x    1s    Web.Click Element    ${ClickNextButton1} 
     Sleep    10s
 
+Verify OxR member form does not proceed when all fields are empty
+    [Tags]  OXR_NEGATIVE
+    Web.Wait Until Element Is Visible   ${OxRMemberFormHeader}     ${StandardTimeout}
+    Click OxR Next And Verify Still On Member Page
+    Web.Wait Until Page Contains Element    ${OxRMemberHeaderError}    ${StandardTimeout}
+    OxR Field Error Should Be    ${LocMemberFirstName}    ${ErrEmptyFirstName}
+    OxR Field Error Should Be    ${LocMemberLastName}     ${ErrEmptyLastName}
+    OxR Field Error Should Be    ${LocMemberCountry}      ${ErrEmptyCountry}
+    OxR Field Error Should Be    ${LocMemberEmail}        ${ErrEmptyEmail}
+    OxR Field Error Should Be    ${LocMemberPhone}        ${ErrEmptyPhone}
+    OxR Field Error Should Be    ${LocMemberAddress1}     ${ErrEmptyAddress}
+    OxR Field Error Should Be    ${LocMemberCity}         ${ErrEmptyCity}
+    # Valid data for the next checks; each one breaks a single field and puts it back
+    Fill OxR Member Form With Valid Data
+
+Verify OxR member form shows error when First Name is empty
+    [Tags]    OXR_NEGATIVE
+    Verify OxR Field Error    ${LocMemberFirstName}    ${EMPTY}    ${ErrEmptyFirstName}    ${MemberFirstName}
+
+Verify OxR member form shows error when Last Name is empty
+    [Tags]    OXR_NEGATIVE
+    Verify OxR Field Error    ${LocMemberLastName}    ${EMPTY}    ${ErrEmptyLastName}    ${MemberLastName}
+
+Verify OxR member form shows error when State is empty
+    [Tags]    OXR_NEGATIVE
+    Verify OxR Field Error    ${LocMemberState}    ${EMPTY}    ${EMPTY}    ${EMPTY}
+    Select OxR State
+
+Verify OxR member form shows error when Country is empty
+    [Tags]    OXR_NEGATIVE
+    Verify OxR Field Error    ${LocMemberCountry}    ${EMPTY}    ${ErrEmptyCountry}    ${EMPTY}
+     # Changing Country can reset State, so pick both again
+    Wait Until Keyword Succeeds    5x    2s    Select OxR Country Until State Appears
+    Select OxR State
+
+Verify OxR member form shows error when Email is empty
+    [Tags]    OXR_NEGATIVE
+    Verify OxR Field Error    ${LocMemberEmail}    ${EMPTY}    ${ErrEmptyEmail}    ${MemberEmail}
+
+Verify OxR member form shows error for invalid Email
+    [Tags]    OXR_NEGATIVE
+    Verify OxR Field Error    ${LocMemberEmail}    ${InvalidMemberEmail}    ${ErrInvalidEmail}    ${MemberEmail}
+
+Verify OxR member form shows error when Phone is empty
+    [Tags]    OXR_NEGATIVE
+    Verify OxR Field Error    ${LocMemberPhone}    ${EMPTY}    ${ErrEmptyPhone}    ${MemberPhone}
+
+Verify OxR member form shows error when Phone starts with 0
+    [Tags]    OXR_NEGATIVE
+    Verify OxR Field Error    ${LocMemberPhone}    ${MemberPhoneStartsWithZero}    ${ErrInvalidPhone}    ${MemberPhone}
+
+Verify OxR member form shows error when Phone is less than 10 digits
+    [Tags]    OXR_NEGATIVE
+    Verify OxR Field Error    ${LocMemberPhone}    ${MemberPhoneTooShort}    ${ErrInvalidPhone}    ${MemberPhone}
+
+Verify OxR member form shows error when Phone has letters
+    [Tags]    OXR_NEGATIVE
+    Verify OxR Field Error    ${LocMemberPhone}    ${MemberPhoneWithLetters}    ${ErrInvalidPhone}    ${MemberPhone}
+
+Verify OxR member form shows error when Address 1 is empty
+    [Tags]    OXR_NEGATIVE
+    Verify OxR Field Error    ${LocMemberAddress1}    ${EMPTY}    ${ErrEmptyAddress}    ${MemberAddress1}
+
+Verify OxR member form shows error when City is empty
+    [Tags]    OXR_NEGATIVE
+    Verify OxR Field Error    ${LocMemberCity}    ${EMPTY}    ${ErrEmptyCity}    ${MemberCity}
+
+Verify OxR member form shows error for invalid Postal Code
+    [Tags]    OXR_NEGATIVE
+    Verify OxR Field Error    ${LocMemberPostalCode}    ${InvalidMemberPostalCode}    ${EMPTY}    ${MemberPostalCode}
 
 Verify Overwatch X Rescue member details and navigate to Select Mapping
     [Tags]    TEST_CASE_51213
     Web.Wait Until Element Is Visible   ${OxRMemberFormHeader}     ${StandardTimeout}
-    Web.Input Text       ${LocMemberFirstName}      ${MemberFirstName}
-    Web.Input Text       ${LocMemberLastName}       ${MemberLastName}
-    Wait Until Keyword Succeeds    5x    2s    Select OxR Country Until State Appears
-    Select OxR State
-    Web.Input Text       ${LocMemberEmail}          ${MemberEmail}
-    Web.Input Text       ${LocMemberPhone}          ${MemberPhone}
-    Web.Input Text       ${LocMemberAddress1}       ${MemberAddress1}
-    Web.Input Text       ${LocMemberCity}           ${MemberCity}
-    Web.Input Text       ${LocMemberPostalCode}     ${MemberPostalCode}
+    Fill OxR Member Form With Valid Data
     Web.Scroll Element Into View        ${OxRNextButton}
     Wait Until Keyword Succeeds    5x    1s    Web.Click Element    ${OxRNextButton}
     Web.Wait Until Element Is Visible   ${SelectMappingHeader}     ${StandardTimeout}
@@ -97,5 +159,7 @@ Verify Emergency Contacts details are filled
     Web.Wait Until Element Is Visible   ${ReviewPaymentHeader}     ${StandardTimeout}
 
 Verify that browser should be closed.
-    [Tags]   TEST_CASE_51217
+    [Tags]   TEST_CASE_51218
     Web.Close All Browsers
+
+    
