@@ -4,7 +4,7 @@ Library           AppiumLibrary
 *** Variables ***
 ${REMOTE_URL}     http://127.0.0.1:4723
 ${PLATFORM}       Android
-${DEVICE_NAME}    4B181VDAQ0001S
+${DEVICE_NAME}    R9ZX906AV7W
 ${APP_PACKAGE}    com.globalstar.gen5
 ${APP_ACTIVITY}   gen5.app.system.MainActivity
 
